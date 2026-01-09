@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - FarmFresh</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --secondary-green: #8BC34A;
+            --light-green: #E8F5E9;
+            --dark-green: #1B5E20;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+            url('https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=1770&q=80') center/cover;
+            color: white;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+        }
+
+        /* Product cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Section title */
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Header / Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4CAF50;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">FarmFresh</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="ourfarmers.html">Our Farmers</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="seasonal.html">Seasonal Guide</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item white">
+                    <a class="nav-link" href="#" id="cart-link">
+                        🛒Cart (<span id="cart-count">0</span>)
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <h1>Our Fresh Products</h1>
+        <p>Discover seasonal produce directly from our local farms</p>
+    </div>
+</section>
+<!-- Products by Category -->
+<section class="container my-5">
+
+    <h2 class="section-title">Our Fresh Categories</h2>
+
+    <!-- ===== Fruits Section ===== -->
+    <h3 id="fruits" class="mt-5 mb-3 text-success">🍎 Fruits</h3>
+    <div class="row g-4">
+        <!-- Apple -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <img src="https://media.istockphoto.com/id/2192441892/photo/branch-of-red-apples-with-green-leaves-in-an-orchard-setting.webp?a=1&b=1&s=612x612&w=0&k=20&c=L0WY_vTVbGg31RDVv2T9gpMhJdyM1QLlK_JmOna8koU="
+                     alt="Fresh Apple">
+                <div class="card-body">
+                    <h5 class="card-title">Fresh Apple</h5>
+                    <p class="text-success fw-bold">$2.99 / lb</p>
+                    <p class="text-muted">Crisp and juicy apples from our local orchard.</p>
+                    <button class="btn btn-success w-100" onclick="addToCart('Fresh Apple', 2.99)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banana -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <img src="https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg" alt="Banana">
+                <div class="card-body">
+                    <h5 class="card-title">Fresh Banana</h5>
+                    <p class="text-success fw-bold">$1.20 / lb</p>
+                    <p class="text-muted">Naturally ripened and rich in nutrients.</p>
+                    <button class="btn btn-success w-100" onclick="addToCart('Fresh Banana', 1.20)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cherry -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <img src="https://plus.unsplash.com/premium_photo-1688671923138-ff74e0f9a810?q=80&w=687&auto=format"
+                     alt="Cherry">
+                <div class="card-body">
+                    <h5 class="card-title">Sweet Cherry</h5>
+                    <p class="text-success fw-bold">$4.99 / lb</p>
+                    <p class="text-muted">Handpicked for the perfect sweetness.</p>
+                    <button class="btn btn-success w-100" onclick="addToCart('Sweet Cherry', 4.99)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Vegetables Section ===== -->
+    <h3 id="vegetables" class="mt-5 mb-3 text-success">🥕 Vegetables</h3>
+    <div class="row g-4">
+        <!-- Corn -->
+        <div class="col-md-6">
+            <div class="card h-100 text-center">
+                <img src="https://plus.unsplash.com/premium_photo-1667047165840-803e47970128?q=80&w=1074&auto=format"
+                     alt="Corn">
+                <div class="card-body">
+                    <h5 class="card-title">Fresh Corn</h5>
+                    <p class="text-success fw-bold">$3.49 / lb</p>
+                    <p class="text-muted">Sweet and tender corn, freshly harvested.</p>
+                    <button class="btn btn-success w-100" onclick="addToCart('Fresh Corn', 3.49)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carrot -->
+        <div class="col-md-6">
+            <div class="card h-100 text-center">
+                <img src="https://images.pexels.com/photos/143133/pexels-photo-143133.jpeg" alt="Carrot">
+                <div class="card-body">
+                    <h5 class="card-title">Organic Carrot</h5>
+                    <p class="text-success fw-bold">$1.49 / lb</p>
+                    <p class="text-muted">Crunchy and rich in vitamins, perfect for salads.</p>
+                    <button class="btn btn-success w-100" onclick="addToCart('Organic Carrot', 1.49)">Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Grains Section ===== -->
+    <h3 id="grains" class="mt-5 mb-3 text-success">🌾 Grains</h3>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 text-center">
+                <img src="https://media.istockphoto.com/id/2206715453/photo/rice-background.webp?a=1&b=1&s=612x612&w=0&k=20&c=tNIJmH_LwMoSsCWqby82KSOoMeL1mVemNUmMUK5lCF0="
+                     alt="Rice">
+                <div class="card-body">
+                    <h5 class="card-title">Organic Rice</h5>
+                    <p class="text-success fw-bold">$2.49 / kg</p>
+                    <p class="text-muted">Premium quality rice from eco-friendly farms.</p>
+                    <button class="btn btn-success w-100" onclick="addToCart('Organic Rice', 2.49)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 text-center">
+                <img src="https://images.pexels.com/photos/265216/pexels-photo-265216.jpeg" alt="Wheat">
+                <div class="card-body">
+                    <h5 class="card-title">Whole Wheat</h5>
+                    <p class="text-success fw-bold">$1.99 / kg</p>
+                    <p class="text-muted">Freshly milled and ideal for healthy baking.</p>
+                    <button class="btn btn-success w-100" onclick="addToCart('Whole Wheat', 1.99)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Seasonal Recommendation -->
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Seasonal Picks 🍓</h2>
+        <p>Enjoy the freshest produce available this season!</p>
+        <a href="seasonal.html" class="btn btn-outline-success mt-3">View Seasonal Guide</a></div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="footer mt-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="fw-bold mb-3">FarmFresh</h5>
+                <p>Connecting you with the freshest locally grown produce directly from our farms to your table.</p>
+            </div>
+
+            <div class="col-md-2">
+                <h5 class="fw-bold mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="seasonal.html">Seasonal Guide</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h5 class="fw-bold mb-3">Contact Us</h5>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-envelope me-2"></i> info@FarmFresh.com</li>
+                    <li><i class="bi bi-telephone me-2"></i> (555) 123-4567</li>
+                    <li><i class="bi bi-geo-alt me-2"></i> 123 Farm Road, Green Valley</li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h5 class="fw-bold mb-3">Newsletter</h5>
+                <p>Stay fresh with our weekly updates</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Your email">
+                    <button class="btn btn-success">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-light">
+        <div class="text-center">
+            <p>&copy; 2025 FarmFresh. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<!-- Bootstrap JS-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- Cart Modal -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cartModalLabel">🛒 Your Cart</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul id="cart-items" class="list-group"></ul>
+                <h5 class="mt-3">Total: $<span id="cart-total">0.00</span></h5>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success">Checkout</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    let cart = [];
+
+    function addToCart(productName, price) {
+        cart.push({name: productName, price: price});
+        updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+        document.getElementById("cart-count").innerText = cart.length;
+        let list = document.getElementById("cart-items");
+        let total = 0;
+        list.innerHTML = "";
+        cart.forEach(item => {
+            total += item.price;
+            list.innerHTML += `<li class="list-group-item d-flex justify-content-between">
+        ${item.name} <span>$${item.price.toFixed(2)}</span>
+      </li>`;
+        });
+        document.getElementById("cart-total").innerText = total.toFixed(2);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const cartLink = document.getElementById("cart-link");
+        const cartModal = new bootstrap.Modal(document.getElementById("cartModal"));
+        cartLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            cartModal.show();
+        });
+    });
+</script>
+</body>
+</html>

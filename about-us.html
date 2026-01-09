@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FarmFresh</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --secondary-green: #8BC34A;
+            --accent-green: #CDDC39;
+            --light-green: #E8F5E9;
+            --dark-green: #1B5E20;
+        }
+
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+
+        .header {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 1rem 0;
+        }
+
+
+        .nav-link {
+            color: white !important;
+            transition: color 0.3s;
+        }
+
+
+        .nav-link:hover {
+            color: #e0e0e0 !important;
+        }
+
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+            url("https://images.unsplash.com/photo-1471193945509-9ad1e4a6f953?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80") center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .card-body {
+            padding: 25px;
+        }
+
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: var(--primary-green);
+        }
+
+
+        .team-member {
+            text-align: center;
+        }
+
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--light-green);
+            margin-bottom: 15px;
+        }
+
+
+        .stats-section {
+            background-color: var(--light-green);
+        }
+
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+
+        .footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+
+        .footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<!-- Header / Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4CAF50;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">FarmFresh</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="ourfarmers.html">Our Farmers</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="seasonal.html">Seasonal Guide</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1>Our Story</h1>
+        <p class="lead">Connecting you with the freshest locally grown produce</p>
+    </div>
+</section>
+
+
+<!-- About Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="display-5 fw-bold mb-4">Our Mission</h2>
+                <p class="lead">At FarmFresh, we believe that fresh, healthy food should be accessible to everyone. Our
+                    mission is to connect consumers directly with local farmers, ensuring the highest quality produce
+                    while supporting sustainable agriculture.</p>
+                <p>Founded in 2018, we started as a small initiative to help local farmers reach urban consumers. Today,
+                    we partner with over 150 farms across the region, delivering fresh produce to thousands of families
+                    every week.</p>
+                <a href="#" class="btn btn-success btn-lg mt-3">Learn More</a>
+            </div>
+            <div class="col-md-6">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                     alt="Farmers with produce" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Our Values -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <h2 class="section-title display-5 fw-bold">Our Values</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="feature-icon mx-auto">
+                        <span>🌱</span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title">Sustainability</h4>
+                        <p class="card-text">We partner with farms that practice sustainable agriculture, protecting the
+                            environment for future generations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="feature-icon mx-auto">
+                        <span>👨‍🌾</span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title">Supporting Farmers</h4>
+                        <p class="card-text">We ensure fair compensation for farmers and help them grow their businesses
+                            through our platform.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="feature-icon mx-auto">
+                        <span>🚚</span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title">Fresh Delivery</h4>
+                        <p class="card-text">Our efficient logistics network ensures your produce arrives fresh within
+                            24 hours of harvest.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Our Team -->
+<section class="section-padding">
+    <div class="container">
+        <h2 class="section-title display-5 fw-bold">Our Team</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="team-member">
+                    <img src="https://static.vecteezy.com/system/resources/previews/036/020/479/non_2x/ai-generated-farming-is-my-life-portrait-of-a-cheerful-young-farmer-posing-in-the-fields-on-his-farm-photo.jpg"
+                         alt="Team Member">
+                    <h4>John Peterson</h4>
+                    <p class="text-muted">Founder & CEO</p>
+                    <p>Former agricultural engineer with 15 years of experience in sustainable farming practices.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="team-member">
+                    <img src="https://thumb.photo-ac.com/4c/4c3cf8003a40a0a7d839a41bde520fb3_t.jpeg" alt="Team Member">
+                    <h4>Sarah Liu</h4>
+                    <p class="text-muted">Operations Manager</p>
+                    <p>Logistics expert focused on maintaining the cold chain and efficient delivery systems.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="team-member">
+                    <img src="https://easy-peasy.ai/cdn-cgi/image/quality=80,format=auto,width=700/https://media.easy-peasy.ai/27feb2bb-aeb4-4a83-9fb6-8f3f2a15885e/8953cb0a-24f3-4571-b97e-7f189b204a5b.png"
+                         alt="Team Member">
+                    <h4>Michael Chen</h4>
+                    <p class="text-muted">Farm Relations Director</p>
+                    <p>Works directly with farmers to ensure quality standards and sustainable practices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer id="contact" class="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="fw-bold mb-3">FarmFresh</h5>
+                <p>Connecting you with the freshest locally grown produce directly from our farms to your table.</p>
+            </div>
+
+
+            <div class="col-md-2">
+                <h5 class="fw-bold mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="index.html">Home</a></li>
+                    <li class="mb-2"><a href="about-us.html">About Us</a></li>
+                    <li class="mb-2"><a href="ourfarmers.html">Our Farmers</a></li>
+                    <li class="mb-2"><a href="products.html">Products</a></li>
+                    <li class="mb-2"><a href="seasonal.html">Seasonal Guide</a></li>
+                </ul>
+            </div>
+
+
+            <div class="col-md-3">
+                <h5 class="fw-bold mb-3">Contact Us</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-envelope me-2"></i> info@farmfresh.com</li>
+                    <li class="mb-2"><i class="bi bi-telephone me-2"></i> (555) 123-4567</li>
+                    <li class="mb-2"><i class="bi bi-geo-alt me-2"></i> 123 Farm Road, Green Valley</li>
+                </ul>
+            </div>
+
+
+            <div class="col-md-3">
+                <h5 class="fw-bold mb-3">Newsletter</h5>
+                <p>Stay fresh with our weekly updates</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Your email">
+                    <button class="btn btn-success">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+
+        <hr class="my-4 bg-light">
+
+
+        <div class="text-center">
+            <p>&copy; 2025 FarmFresh. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
